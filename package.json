@@ -1,0 +1,89 @@
+{
+  "name": "dualpods",
+  "version": "0.1.0",
+  "description": "Windows desktop app for synchronized playback across two Bluetooth audio devices.",
+  "author": "DualPods",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "out/main/index.js",
+  "type": "module",
+  "scripts": {
+    "setup": "powershell -ExecutionPolicy Bypass -File ./setup.ps1",
+    "validate": "node ./scripts/validate-environment.mjs",
+    "dev": "npm run validate && electron-vite dev",
+    "build": "npm run validate && tsc --noEmit && electron-vite build",
+    "start": "electron .",
+    "package": "npm run build && set CSC_IDENTITY_AUTO_DISCOVERY=false&& electron-builder --win --x64",
+    "package:dir": "npm run build && set CSC_IDENTITY_AUTO_DISCOVERY=false&& electron-builder --dir --win --x64",
+    "rebuild:native": "scripts\\rebuild-native.bat",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^3.0.0",
+    "clsx": "^2.1.1",
+    "electron-log": "^5.4.3",
+    "lucide-react": "^0.468.0",
+    "nanoid": "^5.0.9",
+    "node-addon-api": "^8.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0",
+    "tailwind-merge": "^2.5.5",
+    "zod": "^3.24.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "node-gyp": "^12.3.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.dualpods.desktop",
+    "productName": "DualPods",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "resources/**/*",
+      "native/dualpods-win32/build/Release/*.node",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

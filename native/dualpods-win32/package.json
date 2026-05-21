@@ -1,0 +1,7 @@
+{
+  "name": "@dualpods/native-win32",
+  "version": "0.1.0",
+  "private": true,
+  "gypfile": true,
+  "main": "build/Release/dualpods_win32.node"
+}

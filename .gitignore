@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+out/
+release/
+build/
+
+# Electron
+*.asar
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Native build files
+*.node
+*.obj
+*.o
+*.pdb
+*.ilk
+*.lib
+*.exp
+
+# CMake / node-gyp
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+Makefile
+
+# Python cache
+__pycache__/
+*.pyc
+
+# FFmpeg binaries
+resources/ffmpeg/
+ffmpeg.exe
+
+# Generated screenshots/debug assets
+*.png
+*.wav
+debug/
+diagnostics/
+
+# Coverage
+coverage/
+
+# Package manager locks (keep only ONE)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
